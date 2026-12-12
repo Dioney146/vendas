@@ -1,0 +1,8 @@
+name = "vendas-socios"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vendas-db"
+database_id = "COLE_AQUI_O_ID_DO_BANCO"
