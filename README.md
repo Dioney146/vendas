@@ -1,51 +1,26 @@
-# Vendas com sócio — Cloudflare Pages + D1
+# Vendas com sócio — Cloudflare Workers + D1
 
 ```
-public/index.html              app (mobile)
-functions/api/[[path]].js      API (Pages Functions)
-schema.sql                     tabela do banco D1
-wrangler.toml                  configuração
+public/index.html     app (mobile)
+src/worker.js         API + entrega do site
+schema.sql            tabela do banco D1
+wrangler.toml         configuração (nome do Worker, pasta do site, banco)
 ```
 
-## Subir pelo terminal (wrangler)
+## Configuração (uma vez)
 
-```bash
-npm install -g wrangler
-wrangler login
+1. **Banco D1** `vendas-db`: no Console, execute o conteúdo de `schema.sql`.
+2. **wrangler.toml**: troque `COLE_AQUI_O_ID_DO_BANCO` pelo Database ID
+   (Storage & Databases → D1 → vendas-db → o ID aparece no topo da página).
+3. **PIN**: Worker `sales` → Settings → Variables and Secrets → Add →
+   tipo **Secret**, nome `APP_PIN`, valor = PIN combinado com o sócio.
 
-# 1. Criar o banco e copiar o "database_id" que aparecer para o wrangler.toml
-wrangler d1 create vendas-db
-
-# 2. Criar a tabela
-wrangler d1 execute vendas-db --remote --file=schema.sql
-
-# 3. Criar o projeto e publicar
-wrangler pages project create vendas-socios --production-branch main
-wrangler pages deploy
-
-# 4. Definir o PIN que você e seu sócio vão usar
-wrangler pages secret put APP_PIN --project-name vendas-socios
-
-# 5. Publicar de novo para o PIN valer
-wrangler pages deploy
-```
-
-O site fica em https://vendas-socios.pages.dev
-
-## Subir pelo GitHub (alternativa)
-
-1. Suba esta pasta para um repositório no GitHub.
-2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → escolha o repositório.
-   Build command: (vazio) · Build output directory: `public`
-3. Storage & Databases → D1 → Create `vendas-db` → aba Console → cole o conteúdo de `schema.sql` e execute.
-4. No projeto Pages → Settings → Bindings → Add → D1 database: nome `DB`, banco `vendas-db`.
-5. Settings → Variables and Secrets → Add → `APP_PIN` (tipo Secret) com o PIN de vocês.
-6. Deployments → Retry deployment.
+Cada commit na branch `main` do GitHub publica o site sozinho.
 
 ## Testar local
 
 ```bash
-wrangler d1 execute vendas-db --local --file=schema.sql
+npx wrangler d1 execute vendas-db --local --file=schema.sql
 echo 'APP_PIN=1234' > .dev.vars
-wrangler pages dev
+npx wrangler dev
 ```
