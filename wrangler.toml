@@ -1,8 +1,12 @@
-name = "vendas-socios"
+name = "sales"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
-pages_build_output_dir = "public"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "vendas-db"
-database_id = "COLE_AQUI_O_ID_DO_BANCO"
+database_id = "d59ddb0c-6790-46ed-9d5c-219cb58e5966"
